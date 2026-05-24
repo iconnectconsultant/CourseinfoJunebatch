@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020817" />
+  <title>I Connect Consultants | CSV, CSA & AI/ML in Pharma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#020817;
+      --deep:#061126;
+      --glass:rgba(255,255,255,.08);
+      --glass2:rgba(255,255,255,.13);
+      --stroke:rgba(132,224,255,.26);
+      --blue:#D4AF37;
+      --royal:#8B6B1F;
+      --cyan:#F4E3B2;
+      --gold:#F7D06A;
+      --metal:#D8F7FF;
+      --text:#F7FBFF;
+      --muted:#BFD2E8;
+      --shadow:0 28px 90px rgba(0,0,0,.48);
+      --radius:30px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,system-ui,Arial,sans-serif;
+      background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;
+      letter-spacing:-.015em;
+    }
+    a{text-decoration:none;color:inherit}
+    .wrap{width:min(1140px,100%);margin:auto;padding:18px}
+    .bg{
+      position:fixed;inset:0;z-index:-8;
+      background:
+        radial-gradient(circle at 12% 8%,rgba(57,199,255,.35),transparent 28%),
+        radial-gradient(circle at 88% 18%,rgba(247,208,106,.18),transparent 31%),
+        radial-gradient(circle at 46% 92%,rgba(36,107,255,.24),transparent 36%),
+        linear-gradient(145deg,#050505,#15110A 42%,#050505);
+    }
+    .bg-img{
+      position:fixed;inset:0;z-index:-7;opacity:.45;
+      background:
+        linear-gradient(rgba(2,8,23,.62),rgba(2,8,23,.94)),
+        url("https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1900&q=92") center/cover no-repeat;
+    }
+    .grid{
+      position:fixed;inset:0;z-index:-6;opacity:.55;
+      background-image:
+        linear-gradient(rgba(168,242,255,.06) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(168,242,255,.06) 1px,transparent 1px);
+      background-size:42px 42px;
+      mask-image:linear-gradient(to bottom,black,rgba(0,0,0,.35),transparent);
+    }
+    .aurora{
+      position:fixed;inset:-25%;z-index:-5;filter:blur(42px);
+      background:conic-gradient(from 180deg,transparent,rgba(57,199,255,.16),transparent,rgba(247,208,106,.12),transparent,rgba(36,107,255,.13),transparent);
+      animation:rotate 24s linear infinite;
+    }
+    @keyframes rotate{to{transform:rotate(360deg)}}
+
+    header{
+      position:sticky;top:0;z-index:50;background:rgba(2,8,23,.82);
+      backdrop-filter:blur(24px);border-bottom:1px solid rgba(168,242,255,.18);
+    }
+    .head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px}
+    .brand{display:flex;align-items:center;gap:11px;min-width:0}
+    .logo{
+      width:46px;height:46px;border-radius:16px;display:grid;place-items:center;
+      font-family:"Space Grotesk";font-weight:700;color:#03101B;
+      background:linear-gradient(135deg,#F8FEFF,#8EEBFF 34%,#D4AF37 62%,#F7D06A);
+      box-shadow:0 0 38px rgba(57,199,255,.42), inset 0 1px 0 rgba(255,255,255,.75);
+      flex:0 0 auto;
+    }
+    .brand-title{font-weight:950;font-size:15px;line-height:1.05}
+    .brand-sub{display:block;color:var(--muted);font-size:11px;font-weight:800;margin-top:2px}
+    .top-actions{display:flex;gap:8px;align-items:center}
+    .mini{
+      min-height:42px;padding:0 13px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;
+      background:rgba(255,255,255,.08);border:1px solid var(--stroke);font-size:12px;font-weight:950;
+    }
+    .mini.hot{background:linear-gradient(135deg,#FFFDF7,#E7D3A0,#D4AF37,#6F5414);color:#02101B;border:0}
+
+    .hero{padding:30px 0 24px}
+    .hero-grid{display:grid;gap:23px;align-items:center}
+    .eyebrow{
+      display:inline-flex;padding:9px 13px;border-radius:999px;margin-bottom:14px;
+      color:#DDFBFF;background:rgba(168,242,255,.08);border:1px solid rgba(168,242,255,.26);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.16);font-size:12px;font-weight:950;
+    }
+    h1{
+      font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(38px,12vw,80px);
+      line-height:.92;letter-spacing:-.075em;margin-bottom:16px;
+    }
+    .grad{
+      background:linear-gradient(90deg,#F8FEFF,#F4E3B2 30%,#D4AF37 55%,#F7D06A 86%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 0 26px rgba(57,199,255,.18));
+    }
+    .lead{color:#DDEBFA;font-size:clamp(16px,4.3vw,21px);margin-bottom:13px}
+    .impact{
+      padding:13px 15px;border-radius:20px;margin:16px 0 20px;
+      background:linear-gradient(135deg,rgba(247,208,106,.14),rgba(57,199,255,.10));
+      border:1px solid rgba(247,208,106,.26);color:#FFF0B8;font-weight:950;font-size:clamp(15px,4vw,19px);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+    }
+    .cta-grid{display:grid;gap:11px;margin:22px 0 15px}
+    .btn{
+      min-height:62px;padding:16px 18px;border-radius:19px;display:flex;align-items:center;justify-content:center;text-align:center;
+      font-weight:1000;font-size:17px;letter-spacing:.01em;position:relative;overflow:hidden;transition:.2s ease;
+      box-shadow:0 20px 62px rgba(0,0,0,.38);
+    }
+    .btn:hover{transform:translateY(-3px);filter:saturate(1.16)}
+    .btn:before{
+      content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 0 28%,rgba(255,255,255,.36),transparent 62%);
+      transform:translateX(-130%);animation:sheen 2.7s infinite;
+    }
+    @keyframes sheen{70%,100%{transform:translateX(130%)}}
+    .whatsapp{background:linear-gradient(135deg,#FFFDF7,#F4E3B2 18%,#D4AF37 55%,#7B5B12 100%);color:#03101B;border:0;box-shadow:0 0 44px rgba(57,199,255,.44),0 24px 72px rgba(0,0,0,.42)}
+    .trainer{background:linear-gradient(135deg,#FFF6C8,#F7D06A,#B8860B);color:#080A0E;border:0;box-shadow:0 0 42px rgba(247,208,106,.34),0 24px 72px rgba(0,0,0,.42)}
+    .call{background:rgba(255,255,255,.085);border:1px solid rgba(168,242,255,.28);color:#F7FBFF;backdrop-filter:blur(15px)}
+    .phone-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 17px}
+    .phone{
+      padding:13px 10px;border-radius:18px;background:rgba(255,255,255,.085);border:1px solid rgba(168,242,255,.22);
+      text-align:center;font-weight:1000;color:#E1FBFF;font-size:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{white-space:nowrap;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.085);border:1px solid rgba(168,242,255,.20);color:#DDEDF9;font-weight:850;font-size:12px}
+
+    .hero-card{
+      border-radius:34px;padding:16px;background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.045));
+      border:1px solid rgba(168,242,255,.27);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.19);
+      backdrop-filter:blur(19px);overflow:hidden;position:relative;
+    }
+    .hero-card:after{
+      content:"";position:absolute;right:-80px;top:-90px;width:230px;height:230px;border-radius:50%;
+      background:radial-gradient(circle,rgba(57,199,255,.34),transparent 65%);filter:blur(12px);
+    }
+    .ai-visual{
+      height:260px;border-radius:25px;position:relative;overflow:hidden;border:1px solid rgba(168,242,255,.25);
+      background:
+        linear-gradient(rgba(2,8,23,.04),rgba(2,8,23,.62)),
+        url("https://images.unsplash.com/photo-1639322537504-6427a16b0a28?auto=format&fit=crop&w=1400&q=95") center/cover no-repeat;
+      animation:visualMove 4s ease-in-out infinite;
+    }
+    @keyframes visualMove{0%,100%{background-position:center center;filter:saturate(1.12)}50%{background-position:center top;filter:saturate(1.32)}}
+    .graph3d{position:absolute;inset:0;width:100%;height:100%;opacity:.95}
+    .panel-text{position:relative;z-index:2;padding:18px 4px 0}
+    .panel-title{font-family:"Space Grotesk";font-size:30px;line-height:1;letter-spacing:-.045em}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+    .stat{border-radius:20px;padding:14px 12px;background:rgba(2,8,23,.56);border:1px solid rgba(168,242,255,.18)}
+    .stat b{display:block;font-family:"Space Grotesk";font-size:23px;color:#F4E3B2}
+    .stat span{font-size:11px;color:#C2D5E8;font-weight:850}
+
+    section{padding:36px 0}
+    h2{font-family:"Space Grotesk";font-size:clamp(29px,8vw,50px);line-height:1;letter-spacing:-.06em;margin-bottom:10px}
+    .muted{color:var(--muted);font-size:16px}
+    .cards{display:grid;gap:14px}
+    .glass{
+      border-radius:var(--radius);padding:20px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));
+      border:1px solid rgba(168,242,255,.22);box-shadow:0 22px 66px rgba(0,0,0,.34);backdrop-filter:blur(18px);
+    }
+    .feature-img{
+      height:170px;border-radius:23px;margin-bottom:15px;overflow:hidden;background-size:cover;background-position:center;
+      border:1px solid rgba(168,242,255,.22);animation:visualMove 4.5s ease-in-out infinite;position:relative;
+    }
+    .feature-img:after{
+      content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(2,8,23,.65),transparent 55%);
+    }
+    .img1{background-image:linear-gradient(rgba(2,8,23,.04),rgba(2,8,23,.5)),url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1100&q=92")}
+    .img2{background-image:linear-gradient(rgba(2,8,23,.04),rgba(2,8,23,.5)),url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1100&q=92")}
+    .img3{background-image:linear-gradient(rgba(2,8,23,.04),rgba(2,8,23,.5)),url("https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1100&q=92")}
+    .glass h3{font-family:"Space Grotesk";font-size:23px;color:#F2FDFF;margin-bottom:7px;letter-spacing:-.04em}
+    .glass p,.glass li{color:#CFE0EF;font-weight:700}
+
+    .live{
+      border-radius:34px;overflow:hidden;border:1px solid rgba(168,242,255,.24);
+      background:linear-gradient(135deg,rgba(57,199,255,.18),rgba(247,208,106,.10)),rgba(255,255,255,.055);
+      box-shadow:var(--shadow);backdrop-filter:blur(18px);
+    }
+    .live-img{
+      height:230px;background:
+        linear-gradient(rgba(2,8,23,.02),rgba(2,8,23,.65)),
+        url("https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1400&q=92") center/cover no-repeat;
+      animation:visualMove 4s ease-in-out infinite;
+      position:relative;
+    }
+    .live-img:after{
+      content:"";position:absolute;inset:0;
+      background:
+        linear-gradient(120deg,transparent,rgba(168,242,255,.18),transparent),
+        radial-gradient(circle at 72% 28%,rgba(247,208,106,.22),transparent 25%);
+    }
+    .live-copy{padding:22px}
+    .points{display:grid;gap:11px;margin-top:16px}
+    .point{padding:13px 14px;border-radius:17px;background:rgba(255,255,255,.075);border:1px solid rgba(168,242,255,.18);font-weight:850;color:#E1F6FF}
+
+    .syllabus{display:grid;gap:12px}
+    .week{border-radius:22px;padding:17px;background:rgba(255,255,255,.075);border:1px solid rgba(168,242,255,.18)}
+    .week b{font-family:"Space Grotesk";font-size:19px;color:#F4E3B2}
+    .week p{color:#C9DBEA;font-weight:700;margin-top:5px;font-size:14px}
+    .banner{
+      border-radius:34px;padding:24px;background:linear-gradient(145deg,rgba(57,199,255,.20),rgba(255,255,255,.06),rgba(247,208,106,.12));
+      border:1px solid rgba(168,242,255,.25);box-shadow:var(--shadow);backdrop-filter:blur(18px);
+    }
+    .footer-space{height:96px}
+    .sticky{
+      position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:9px;
+      padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(2,8,23,.84);border-top:1px solid rgba(168,242,255,.22);backdrop-filter:blur(22px);
+    }
+    .sticky .btn{min-height:52px;border-radius:16px;font-size:14px;padding:12px}
+    footer{padding:23px 18px;text-align:center;color:#AFC6DA;border-top:1px solid rgba(168,242,255,.16);font-weight:750}
+    @media(min-width:760px){
+      .wrap{padding:24px}
+      .hero{padding:56px 0 35px}
+      .hero-grid{grid-template-columns:1.02fr .98fr;gap:30px}
+      .cta-grid{grid-template-columns:1fr 1fr .85fr}
+      .cards{grid-template-columns:repeat(3,1fr)}
+      .live{display:grid;grid-template-columns:.95fr 1.05fr;align-items:stretch}
+      .live-img{height:auto;min-height:360px}
+      .syllabus{grid-template-columns:repeat(2,1fr)}
+      .sticky{display:none}
+      .footer-space{height:0}
+      .brand-title{font-size:17px}
+    }
+  
+    /* Mobile-first alignment refinement */
+    .tagline{
+      margin:0 0 14px;
+      padding:12px 14px;
+      border-radius:18px;
+      background:linear-gradient(135deg,rgba(247,208,106,.16),rgba(57,199,255,.12));
+      border:1px solid rgba(247,208,106,.32);
+      color:#FFF1B8;
+      font-weight:1000;
+      font-size:14px;
+      line-height:1.35;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    @media(max-width:759px){
+      .wrap{padding:14px}
+      .head{padding:10px 14px}
+      .brand-title{font-size:13px}
+      .brand-sub{font-size:10px}
+      .logo{width:40px;height:40px;border-radius:14px}
+      .top-actions .mini:first-child{display:none}
+      .mini{min-height:40px;padding:0 12px;font-size:12px}
+      .hero{padding:24px 0 18px}
+      .hero-grid{gap:18px}
+      .eyebrow{font-size:11px;line-height:1.3;padding:8px 11px;margin-bottom:12px}
+      h1{font-size:42px;line-height:.96;letter-spacing:-.06em;margin-bottom:12px}
+      .lead{font-size:15.5px;line-height:1.55;margin-bottom:12px}
+      .impact{font-size:14px;line-height:1.45;margin:13px 0 16px;padding:12px 13px;border-radius:17px}
+      .cta-grid{grid-template-columns:1fr !important;gap:10px;margin:16px 0 13px}
+      .btn{min-height:56px;border-radius:17px;font-size:15px;padding:13px 14px}
+      .phone-strip{grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 14px}
+      .phone{font-size:14px;padding:11px 8px;border-radius:15px}
+      .chips{gap:7px;padding-bottom:4px}
+      .chip{font-size:11px;padding:8px 10px}
+      .hero-card{border-radius:24px;padding:12px}
+      .ai-visual{height:205px;border-radius:19px}
+      .panel-text{padding:14px 3px 0}
+      .panel-title{font-size:25px}
+      .stats{gap:8px;margin-top:13px}
+      .stat{padding:11px 10px;border-radius:16px}
+      .stat b{font-size:20px}
+      .stat span{font-size:10px}
+      section{padding:28px 0}
+      h2{font-size:31px;line-height:1.05;letter-spacing:-.045em}
+      .muted{font-size:14.5px;line-height:1.55}
+      .glass{border-radius:22px;padding:16px}
+      .feature-img{height:145px;border-radius:18px;margin-bottom:12px}
+      .glass h3{font-size:21px}
+      .glass p,.glass li{font-size:14px;line-height:1.55}
+      .live{border-radius:24px}
+      .live-img{height:190px}
+      .live-copy{padding:18px}
+      .point{font-size:14px;line-height:1.45;padding:12px;border-radius:15px}
+      .week{padding:14px;border-radius:18px}
+      .week b{font-size:17px}
+      .week p{font-size:13.5px;line-height:1.5}
+      .banner{border-radius:24px;padding:18px}
+      .sticky{grid-template-columns:1fr 1fr;gap:8px;padding:9px 10px calc(9px + env(safe-area-inset-bottom))}
+      .sticky .btn{min-height:50px;font-size:13px;border-radius:15px}
+      footer{font-size:13px;line-height:1.5;padding:22px 12px}
+    }
+
+  
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden !important;
+}
+*{
+  max-width:100%;
+}
+img,svg,video,canvas{
+  max-width:100%;
+  height:auto;
+}
+.hero-grid,
+.cards,
+.live,
+.cta-grid,
+.phone-strip,
+.stats,
+.syllabus{
+  width:100%;
+}
+@media(max-width:759px){
+  body{
+    overflow-x:hidden !important;
+  }
+  .wrap{
+    width:100%;
+    padding-left:12px !important;
+    padding-right:12px !important;
+  }
+  .hero-grid{
+    grid-template-columns:1fr !important;
+    gap:16px !important;
+  }
+  .hero-card,
+  .glass,
+  .banner,
+  .live{
+    width:100% !important;
+    overflow:hidden !important;
+  }
+  .ai-visual{
+    width:100% !important;
+    overflow:hidden !important;
+  }
+  h1{
+    font-size:38px !important;
+    line-height:0.98 !important;
+    word-break:break-word;
+  }
+  .tagline{
+    font-size:13px !important;
+    line-height:1.4 !important;
+    padding:10px 12px !important;
+  }
+  .btn{
+    width:100% !important;
+    font-size:15px !important;
+  }
+  .phone-strip{
+    grid-template-columns:1fr 1fr !important;
+  }
+  .chips{
+    flex-wrap:wrap !important;
+    overflow:visible !important;
+  }
+  .chip{
+    font-size:10px !important;
+  }
+  .sticky{
+    width:100%;
+    left:0;
+    right:0;
+  }
+}
+
+
+body{
+background:
+radial-gradient(circle at top right, rgba(212,175,55,.08), transparent 28%),
+radial-gradient(circle at bottom left, rgba(244,227,178,.06), transparent 30%),
+#040404 !important;
+}
+
+</style>
+</head>
+<body>
+  <div class="bg"></div><div class="bg-img"></div><div class="grid"></div><div class="aurora"></div>
+
+  <header>
+    <div class="head wrap">
+      <a class="brand" href="#">
+        <div class="logo">IC</div>
+        <div><div class="brand-title">I Connect Consultants</div><span class="brand-sub">CSV • CSA • AI/ML in Pharma</span></div>
+      </a>
+      <div class="top-actions">
+        <a class="mini" href="tel:+919100946797">Call</a>
+        <a class="mini hot" href="https://wa.me/919100946797?text=Hi%20I%20want%20to%20connect%20with%20trainer%20for%20CSV%2C%20CSA%20%26%20AI%2FML%20in%20Pharma." target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">June Batch Starts 15 June • 8 PM to 9 PM • Monday to Friday</div>
+          <h1>Switch from <span class="grad">Pharma to IT</span> with CSV, CSA & AI/ML</h1>
+          
+          <div class="tagline">
+            ISO 9001:2015 Certified Organization • Most Trusted Brand for Pharma Professionals to Switch from Pharma to IT
+          </div>
+
+          <p class="lead">A practical certification program for Pharma professionals who want to enter Pharma IT, CSV, validation and compliance roles.</p>
+          <div class="impact">We have helped and placed multiple candidates with high-salary opportunities and 2x to 3x career growth. You could be the next.</div>
+
+          <div class="cta-grid">
+            <a class="btn whatsapp" href="https://wa.me/919100946797?text=Hi%20I%20am%20interested%20in%20June%20batch%20CSV%2C%20CSA%20%26%20AI%2FML%20in%20Pharma.%20Please%20guide%20me." target="_blank">WHATSAPP NOW</a>
+            <a class="btn trainer" href="https://wa.me/919100946797?text=Hi%20I%20want%20to%20connect%20with%20trainer%20for%20June%20batch%20CSV%2C%20CSA%20%26%20AI%2FML%20in%20Pharma." target="_blank">CONNECT WITH TRAINER NOW</a>
+            <a class="btn call" href="tel:+919100946797">CALL NOW</a>
+          </div>
+
+          <div class="phone-strip">
+            <a class="phone" href="tel:+919100946797">9100946797</a>
+            <a class="phone" href="tel:+919689047153">9689047153</a>
+          </div>
+
+          <div class="chips">
+            <span class="chip">Live + Practical</span>
+            <span class="chip">Live Projects</span>
+            <span class="chip">Mock Interviews</span>
+            <span class="chip">Resume Support</span>
+            <span class="chip">Placement Assistance</span>
+
+        </div>
+
+        <div class="hero-card">
+          <div class="ai-visual">
+            <svg class="graph3d" viewBox="0 0 520 280" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="lineA" x1="0" x2="1">
+                  <stop offset="0" stop-color="#F4E3B2"/>
+                  <stop offset=".55" stop-color="#D4AF37"/>
+                  <stop offset="1" stop-color="#F7D06A"/>
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="4" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <path d="M38 220 C110 95,175 250,248 135 S370 72,485 34" fill="none" stroke="url(#lineA)" stroke-width="5" filter="url(#glow)" opacity=".96"/>
+              <path d="M36 78 C118 210,218 44,312 190 S420 95,488 205" fill="none" stroke="#F4E3B2" stroke-width="2.6" opacity=".72"/>
+              <g opacity=".8">
+                <rect x="70" y="150" width="36" height="78" rx="8" fill="rgba(57,199,255,.44)"/>
+                <rect x="150" y="110" width="36" height="118" rx="8" fill="rgba(168,242,255,.36)"/>
+                <rect x="230" y="78" width="36" height="150" rx="8" fill="rgba(57,199,255,.55)"/>
+                <rect x="310" y="132" width="36" height="96" rx="8" fill="rgba(247,208,106,.46)"/>
+                <rect x="390" y="62" width="36" height="166" rx="8" fill="rgba(168,242,255,.38)"/>
+              </g>
+            </svg>
+          </div>
+          <div class="panel-text">
+            <div class="panel-title">Practical Pharma IT Career Program</div>
+            <p class="muted" style="margin-top:10px">Learn through documents, tools, workflows, live projects and interview-focused preparation.</p>
+            <div class="stats">
+              <div class="stat"><b>55</b><span>Planned sessions</span></div>
+              <div class="stat"><b>14+</b><span>Years trainer exp.</span></div>
+              <div class="stat"><b>2x-3x</b><span>Growth focused</span></div>
+              <div class="stat"><b>ISO</b><span>Certified institute</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div style="margin-bottom:18px">
+        <h2>Built for your Pharma to IT transition</h2>
+        <p class="muted">Understand the course, explore the syllabus, watch a free demo session and connect directly with the trainer for guidance.</p>
+      </div>
+      <div class="cards">
+        <div class="glass"><div class="feature-img img1"></div><h3>CSV & CSA Lifecycle</h3><p>URS, validation plan, risk assessment, RTM, IQ, OQ, PQ, V-Model, audit trail and validation summary reporting.</p></div>
+        <div class="glass"><div class="feature-img img2"></div><h3>AI/ML + Pharma IT</h3><p>Modern Pharma IT mindset with AI/ML basics, system validation thinking and practical compliance expectations.</p></div>
+        <div class="glass"><div class="feature-img img3"></div><h3>Career Enablement</h3><p>Resume building, LinkedIn profile optimization, mock interviews, job search guidance and placement-focused support.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="live">
+        <div class="live-img"></div>
+        <div class="live-copy">
+          <h2>Live projects, not only theoretical training</h2>
+          <p class="muted">Practice how CSV works in real project situations with deliverables, traceability, testing, tools and project presentation support.</p>
+          <div class="points">
+            <div class="point">Hands-on CSV document practice</div>
+            <div class="point">JIRA, HP ALM and I Connect Validator exposure</div>
+            <div class="point">LIMS, MES/eBMR, LMS, DMS, ERP/SAP CSV approach</div>
+            <div class="point">Project presentation and interview confidence building</div>
+          </div>
+          <div class="cta-grid" style="grid-template-columns:1fr;margin-top:18px">
+            <a class="btn whatsapp" href="https://wa.me/919100946797?text=Hi%20I%20want%20to%20know%20about%20live%20projects%20in%20CSV%2C%20CSA%20%26%20AI%2FML%20in%20Pharma." target="_blank">ASK ABOUT LIVE PROJECTS</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div style="margin-bottom:18px">
+        <h2>Program coverage</h2>
+        <p class="muted">Complete syllabus and batch schedule are included in the brochure.</p>
+      </div>
+      <div class="syllabus">
+        <div class="week"><b>CSV Foundation</b><p>Pharma and IT overview, 21 CFR Part 11, GAMP 5, vendor audit, GxP impact, risk assessment, URS, FS, DS and CS.</p></div>
+        <div class="week"><b>Validation Execution</b><p>FRA, RTM, application architecture, supplier audit, test plan, IQ, OQ, PQ, data migration, access control and audit trail.</p></div>
+        <div class="week"><b>CSA + IT Tools</b><p>CSA, EU Annex 11, Agile, Scrum, SaaS/PaaS/IaaS, JIRA, HP ALM and CSV tools used in industry.</p></div>
+        <div class="week"><b>Systems + Career</b><p>LIMS, MES/eBMR, LMS, eLogbook, DMS, ERP/SAP, project presentations, resume building, LinkedIn and mock interviews.</p></div>
+      </div>
+      <div class="cta-grid" style="margin-top:18px">
+        <a class="btn trainer" href="assets/brochure.pdf" target="_blank">DOWNLOAD BROCHURE</a>
+        <a class="btn call" href="https://drive.google.com/file/d/19t944cN56TA1uy3jP2to4aBweJf8jl3x/view?usp=drive_link" target="_blank">WATCH DEMO SESSION</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="banner">
+        <h2>Learn from Vijay Patil</h2>
+        <p class="muted">14+ years of experience with 10 years in Pharma QA and 4 years in IT. Practical exposure in CSV, CSA, GAMP 5, 21 CFR Part 11, validation deliverables, pharma applications and career-transition mentoring.</p>
+        <div class="cta-grid" style="grid-template-columns:1fr;margin-top:18px">
+          <a class="btn call" href="https://www.linkedin.com/in/vijay-patil-53589719?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank">VISIT PROFILE OF TUTOR</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="banner">
+        <h2>June Batch Enrollment Open</h2>
+        <p class="muted">Start your Pharma to IT journey with practical CSV, CSA, AI/ML exposure, live projects and career-focused preparation.</p>
+        <div class="cta-grid">
+          <a class="btn whatsapp" href="https://wa.me/919100946797?text=Hi%20I%20want%20to%20join%20June%20batch%20CSV%2C%20CSA%20%26%20AI%2FML%20in%20Pharma.%20Please%20guide%20me." target="_blank">WHATSAPP NOW</a>
+          <a class="btn trainer" href="https://wa.me/919100946797?text=Hi%20I%20want%20to%20connect%20with%20trainer%20for%20June%20batch." target="_blank">CONNECT WITH TRAINER NOW</a>
+          <a class="btn call" href="tel:+919100946797">CALL NOW</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-space"></div>
+  <div class="sticky">
+    <a class="btn whatsapp" href="https://wa.me/919100946797?text=Hi%20I%20am%20interested%20in%20June%20batch%20CSV%2C%20CSA%20%26%20AI%2FML%20in%20Pharma.%20Please%20guide%20me." target="_blank">WHATSAPP</a>
+    <a class="btn trainer" href="https://wa.me/919100946797?text=Hi%20I%20want%20to%20connect%20with%20trainer%20for%20June%20batch." target="_blank">TRAINER</a>
+  </div>
+
+  <footer>
+    <strong>9100946797 | 9689047153</strong><br>
+    I Connect Consultants | Professional Certification in CSV, CSA & AI/ML in Pharma
+  </footer>
+</body>
+</html>
